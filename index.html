@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>머리가 복잡할 때 · Vikasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fbfaf7;--ink:#1b2117;--mut:#5d6656;--line:#e2e3dc;--card:#fff;--deep:#24361a;--onDeep:#f4f1e8;--acc:#de742a;--acc2:#b8571a;--soft:#f1efe8;--sage:#8c9a7e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;line-height:1.25;margin:0;letter-spacing:-.01em}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;padding:28px 24px 32px}
+.screen.on{display:flex}
+.dots{display:flex;gap:6px;justify-content:center;margin:4px 0 26px}
+.dots i{width:7px;height:7px;border-radius:9px;background:var(--line);transition:.2s}
+.dots i.on{width:26px;background:var(--acc)}
+.eyebrow{color:var(--acc2);font-size:14px;font-weight:700;letter-spacing:.04em;margin-bottom:10px}
+.lead{color:var(--mut);margin:12px 0 0}
+.grow{flex:1}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:18px;font:700 18px "Noto Sans KR",sans-serif;cursor:pointer;margin-top:12px}
+.btn.main{background:var(--acc);color:#fff;box-shadow:0 8px 22px rgba(222,116,42,.25)}
+.btn.sub{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.link{background:none;border:0;color:var(--mut);font:500 15px "Noto Sans KR";text-decoration:underline;cursor:pointer;margin-top:14px}
+/* hero */
+.hero{background:var(--deep);color:var(--onDeep);border-radius:0 0 28px 28px;margin:-28px -24px 28px;padding:56px 26px 40px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(246,178,126,.35),transparent 70%)}
+.hero h1{font-size:34px;margin:8px 0 14px}
+.hero .eyebrow{color:#f6b27e}
+.hero p{opacity:.88;margin:0}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border:0}
+.steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--acc2);display:grid;place-items:center;font-size:14px}
+.fine{font-size:13.5px;color:var(--mut);margin-top:16px}
+/* question */
+.qnum{font:600 15px "IBM Plex Sans KR";color:var(--sage)}
+.q{font-size:26px;margin:12px 0 30px;min-height:3.8em}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yn button{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:22px 10px;font:700 18px "Noto Sans KR";cursor:pointer;color:var(--ink)}
+.yn button.sel{border-color:var(--acc);background:#fdf0e6;color:var(--acc2)}
+.back{background:none;border:0;color:var(--mut);font:500 15px "Noto Sans KR";cursor:pointer;align-self:flex-start;padding:0;margin-bottom:8px}
+/* result */
+.rcard{background:var(--deep);color:var(--onDeep);border-radius:24px;padding:28px 24px;margin:6px 0 18px}
+.rcard .eyebrow{color:#f6b27e}
+.rcard h2{font-size:30px;margin:4px 0 12px}
+.rcard p{margin:0;opacity:.9}
+.bars{margin:6px 0 4px}
+.bar{display:flex;align-items:center;gap:10px;font-size:15px;margin:8px 0}
+.bar span{width:84px;color:var(--mut)}
+.bar .t{flex:1;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.bar em{font-style:normal;width:36px;text-align:right;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0}
+/* sheet */
+.slot{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;margin:14px 0}
+.slot.focus{border:2px solid var(--acc)}
+.slot h3{font-size:19px;display:flex;justify-content:space-between;gap:8px}
+.slot h3 small{font:500 13px "Noto Sans KR";color:var(--mut)}
+.slot .badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.slot p{color:var(--mut);font-size:15px;margin:6px 0 10px}
+textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:14px;padding:12px;font:16px/1.6 "Noto Sans KR";background:var(--bg);color:var(--ink);resize:vertical}
+details{font-size:14.5px;color:var(--mut);margin-top:8px}
+details summary{cursor:pointer;color:var(--acc2);font-weight:500}
+details div{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:6px}
+.mark{font-weight:700}
+.close{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.sign{text-align:center;color:var(--mut);font-size:13px;margin-top:26px;letter-spacing:.03em}
+input[type=email]{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px;font:16px "Noto Sans KR";background:var(--bg)}
+label.ok{display:flex;gap:8px;font-size:13.5px;color:var(--mut);margin-top:10px;align-items:flex-start}
+.preview{font-size:12.5px;color:var(--acc2);background:#fdf0e6;border-radius:10px;padding:6px 10px;margin-top:10px}
+
+.empty{color:var(--sage)!important;font-size:14.5px}
+.srow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.srow:last-child{border:0}
+.srow span{flex:1;font-size:15.5px}
+.srow button{flex:none;width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font:700 17px "Noto Sans KR";cursor:pointer;color:var(--mut)}
+.srow button.on.o{background:var(--acc);border-color:var(--acc);color:#fff}
+.srow button.on.t{background:var(--sage);border-color:var(--sage);color:#fff}
+.ref{list-style:none;padding:10px 12px;margin:0 0 10px;background:var(--soft);border-radius:12px;font-size:14.5px;color:var(--mut)}
+.ref:empty{display:none}
+.ref li:before{content:"○ ";color:var(--acc2);font-weight:700}
+.mycard{background:var(--bg);border-radius:28px;overflow:hidden;box-shadow:0 14px 40px rgba(36,54,26,.18);margin:0 0 18px;border:1px solid var(--line)}
+.mc-top{background:var(--deep);color:var(--onDeep);padding:30px 24px 26px;position:relative;overflow:hidden}
+.mc-top:after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(246,178,126,.4),transparent 70%)}
+.mc-eye{font-size:13px;color:#f6b27e;font-weight:700;letter-spacing:.04em}
+.mc-type{font:700 15px "IBM Plex Sans KR";margin:14px 0 6px;opacity:.85}
+.mc-q{font:700 24px/1.35 "IBM Plex Sans KR"}
+.mc-body{padding:8px 22px 6px}
+.mc-row{padding:16px 0;border-bottom:1px solid var(--line)}
+.mc-row:last-child{border:0}
+.mc-k{font-size:13px;font-weight:700;color:var(--acc2);margin-bottom:6px;letter-spacing:.02em}
+.mc-row ul{margin:0;padding-left:18px}.mc-row li{margin:3px 0}
+.mc-row p{margin:0;font-size:17px}
+.mc-row.dim .mc-k{color:var(--sage)}.mc-row.dim li{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(140,154,126,.6)}
+.mc-row.star p{font:700 19px/1.45 "IBM Plex Sans KR"}
+.mc-row.go{background:#fdf0e6;margin:0 -22px;padding:16px 22px}
+.mc-row.go p{font-weight:700;color:var(--acc2)}
+.mc-foot{text-align:center;font-size:12.5px;color:var(--mut);padding:14px;letter-spacing:.03em}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .screen{display:none!important}
+  #sheet{display:flex!important;padding:0}
+  .noprint,details{display:none!important}
+  .slot{break-inside:avoid;border:1px solid #bbb}
+  textarea{border:0;border-bottom:1px solid #bbb;border-radius:0;min-height:70px;background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- 0. intro -->
+<section class="screen on" id="intro">
+  <div class="hero">
+    <div class="eyebrow">Vikasa · 체크하고 정리하기</div>
+    <h1>머리가 복잡할 때,<br>어디서 막혔는지 먼저 봐요</h1>
+    <p>질문 6개에 답하면 지금 막힌 곳이 보여요. 그다음 그 자리부터 정리해요.</p>
+  </div>
+  <ul class="steps">
+    <li><b>1</b><div>질문 6개에 <span class="mark">예 / 아니오</span>로 답해요.</div></li>
+    <li><b>2</b><div>막힌 곳이 <span class="mark">맴도는 쪽, 걱정이 큰 쪽, 멈춘 쪽</span> 중 어디인지 보여요.</div></li>
+    <li><b>3</b><div>그 자리부터 <span class="mark">정리 한 장</span>을 쓰고, 나만의 정리 카드로 받아요.</div></li>
+  </ul>
+  <div class="grow"></div>
+  <button class="btn main" data-act="go('q',0)">시작하기</button>
+  <p class="fine">점수를 매기거나 진단하지 않아요. 답한 내용은 이 기기에만 남고, 어떤 답이 많이 나왔는지만 이름 없이 모아요.</p>
+</section>
+
+<!-- 1. question -->
+<section class="screen" id="q">
+  <div class="dots" id="qdots"></div>
+  <button class="back" data-act="prevQ()">‹ 이전</button>
+  <div class="qnum" id="qnum"></div>
+  <h2 class="q" id="qtext"></h2>
+  <div class="yn">
+    <button id="yes" data-act="answer(true)">예</button>
+    <button id="no" data-act="answer(false)">아니오</button>
+  </div>
+  <div class="grow"></div>
+  <p class="fine">요즘의 나를 떠올리며 가볍게 골라 주세요. 정답은 없어요.</p>
+</section>
+
+<!-- 2. result -->
+<section class="screen" id="result">
+  <div class="eyebrow">지금 막힌 곳</div>
+  <div class="rcard">
+    <div class="eyebrow" id="rsub"></div>
+    <h2 id="rtitle"></h2>
+    <p id="rbody"></p>
+  </div>
+  <div class="box">
+    <div class="bars" id="bars"></div>
+    <p class="fine" style="margin-top:8px">예라고 답한 문항 수예요. 높고 낮음이 좋고 나쁨은 아니에요.</p>
+  </div>
+  <button class="btn main" data-act="go('sheet')">정리하러 가기</button>
+  <button class="link" data-act="restart()">처음부터 다시 하기</button>
+</section>
+
+<!-- 3. sheet -->
+<section class="screen" id="sheet">
+  <div class="eyebrow">정리 한 장</div>
+  <h1 style="font-size:28px">머리가 복잡할 때,<br>정리 한 장</h1>
+  <p class="lead noprint" id="sheetlead">잘 쓰려고 하지 않아도 돼요. 떠오르는 대로 적어요.</p>
+
+  <div class="slot" data-k="s1"><h3>1. 엉킨 일 하나</h3>
+    <p>요즘 머릿속을 맴도는 일을 한 줄로 적어요.</p>
+    <textarea data-k="s1"></textarea>
+    <details><summary>예시 보기</summary><div>누가 "요즘 하던 거 잘 돼 가요?" 하고 물었는데, 몇 달 전 같은 질문에 했던 대답과 거의 똑같이 말하고 있었어요.</div></details></div>
+
+  <div class="slot" data-k="s2"><h3><span>2. 다 꺼내기<span class="badge" data-t="loop">맴도는 쪽</span></span></h3>
+    <p>그 일에 대해 떠오르는 말을 고치지 말고 다 적어요. <b>한 줄에 하나씩</b> 적으면 3번에 그대로 옮겨져요.</p>
+    <textarea data-k="s2" placeholder="한 줄에 하나씩"></textarea>
+    <details><summary>예시 보기</summary><div>"내가 하는 일을 한 줄로 말을 못 하겠다." "같은 걸 말만 바꿔서 또 테스트하고 있네." "피드백만 계속 받고 있다." "이번엔 진짜 완벽하게 만들어야지."</div></details></div>
+
+  <div class="slot" data-k="s3"><h3><span>3. 나누기<span class="badge" data-t="worry">걱정이 큰 쪽</span></span></h3>
+    <p>2번에 적은 말마다 골라요. <b>○</b> 실제로 일어난 일, <b>△</b> 아직 안 일어난 걱정.</p>
+    <div id="sortlist"><p class="empty">2번에 적으면 여기에 한 줄씩 나타나요.</p></div>
+    <details><summary>예시 보기</summary><div>○ 같은 걸 말만 바꿔서 또 테스트하고 있네.<br>○ 피드백만 계속 받고 있다.<br>△ 이번엔 진짜 완벽하게 만들어야지.</div></details></div>
+
+  <div class="slot" data-k="s4"><h3>4. 진짜 원하는 것</h3>
+    <p>○만 다시 보고, 내가 사실 원했던 것을 한 줄로 적어요.</p>
+    <ul id="factref" class="ref"></ul>
+    <textarea data-k="s4"></textarea>
+    <details><summary>예시 보기</summary><div>완벽한 프로그램보다, 실제로 써 보면 사람에게 도움이 되는지 보고 싶었어요.</div></details></div>
+
+  <div class="slot" data-k="s5"><h3><span>5. 가장 작은 행동 하나<span class="badge" data-t="stop">멈춘 쪽</span></span></h3>
+    <p>이번 주에 할 수 있는 것 하나와, 언제 할지 적어요.</p>
+    <textarea data-k="s5"></textarea>
+    <details><summary>예시 보기</summary><div>문토에 모임 하나를 연다. 일요일 저녁에.</div></details></div>
+
+  <div class="close">
+    <p>한 번에 정리되지 않는 일도 있어요. 매일 조금씩 이어 가면, 같은 일도 다르게 보이기 시작해요.</p>
+  </div>
+
+  <div class="noprint">
+    <button class="btn main" data-act="card()">내 정리 카드 만들기</button>
+
+  </div>
+  <p class="sign">· Every life, unfolding · <a href="privacy.html" style="color:var(--mut)">개인정보 처리방침</a></p>
+</section>
+
+<!-- 4. card -->
+<section class="screen" id="cardscr">
+  <div class="mycard" id="mycard">
+    <div class="mc-top">
+      <div class="mc-eye">나의 정리 카드 · <span id="mcdate"></span></div>
+      <div class="mc-type" id="mctype"></div>
+      <div class="mc-q" id="mcq"></div>
+    </div>
+    <div class="mc-body">
+      <div class="mc-row"><div class="mc-k">○ 실제로 일어난 일</div><ul id="mcfacts"></ul></div>
+      <div class="mc-row dim"><div class="mc-k">△ 내려놓은 걱정</div><ul id="mcworry"></ul></div>
+      <div class="mc-row star"><div class="mc-k">★ 내가 진짜 원하는 것</div><p id="mcwant"></p></div>
+      <div class="mc-row go"><div class="mc-k">→ 가장 작은 행동 하나</div><p id="mcact"></p></div>
+    </div>
+    <div class="mc-foot">· Every life, unfolding · <b>Vikasa</b></div>
+  </div>
+  <p class="fine" style="text-align:center">화면을 캡처해서 보관해 두세요. 다음에 머리가 복잡할 때 다시 꺼내 보면 좋아요.</p>
+    <div class="box" style="margin-top:18px" id="mailbox">
+      <h3 style="font-size:18px">결과 해설과 Vikasa 모임 소식 받기 <small style="font:500 13px 'Noto Sans KR';color:var(--mut)">(선택)</small></h3>
+      <p class="fine" style="margin-top:6px">원하는 분만 남겨 주세요. 남기지 않아도 정리 카드는 그대로 볼 수 있어요.</p>
+      <input type="email" id="email" placeholder="이메일 주소" autocomplete="email">
+      <label class="ok"><input type="checkbox" id="agree"><span>(선택) 개인정보 수집·이용과 소식 수신에 동의해요. 수집 항목: 이메일 / 목적: 결과 해설과 Vikasa 모임·프로그램 소식(광고성 정보 포함) 발송 / 보관: 동의를 거두면 바로 삭제, 최대 1년. 동의하지 않아도 체크와 정리 카드는 모두 쓸 수 있어요. <a href="privacy.html" target="_blank" style="color:var(--acc2)">개인정보 처리방침</a></span></label>
+      <button class="btn main" data-act="mail()" id="mailbtn">받기</button>
+      <p class="fine" id="mailmsg" style="display:none"></p>
+    </div>
+  <button class="btn sub" data-act="go('sheet')">정리 한 장으로 돌아가기</button>
+</section>
+</div>
+
+<script>
+const Q=[
+ {t:"같은 생각이 하루에 몇 번씩 반복적으로 떠오른다.",g:"loop"},
+ {t:"계획을 실제로 실행하는 것보다 다시 조정하는 데 시간이 더 든다.",g:"loop"},
+ {t:"아직 일어나지 않은 일을 미리 걱정하느라 쉽게 잠들지 못한다.",g:"worry"},
+ {t:"걱정하던 일이 실제로 일어난 적은 거의 없다.",g:"worry"},
+ {t:"할 일은 많은데 무엇부터 할지 결정을 못한다.",g:"stop"},
+ {t:"할 일을 정해 놓고도 시작을 못한다.",g:"stop"}];
+const TYPES={
+ loop:{name:"맴도는 쪽",sub:"생각이 같은 자리를 돌고 있어요",body:"머릿속에서만 계속 다시 짜고 있을 가능성이 커요. 정리 한 장의 2번 \"다 꺼내기\"를 조금 더 길게 써 보세요. 밖으로 꺼내야 정리가 시작돼요.",slot:"s2"},
+ worry:{name:"걱정이 큰 쪽",sub:"아직 안 일어난 일이 자리를 차지하고 있어요",body:"일어난 일과 걱정이 한데 섞여 있을 가능성이 커요. 정리 한 장의 3번 \"나누기\"에서 ○와 △를 천천히 구분해 보세요.",slot:"s3"},
+ stop:{name:"멈춘 쪽",sub:"알고는 있는데 첫발이 안 떨어져요",body:"할 일이 너무 크게 느껴질 가능성이 커요. 정리 한 장의 5번 \"가장 작은 행동 하나\"부터 먼저 적어 보세요.",slot:"s5"},
+ none:{name:"크게 막힌 곳은 없어요",sub:"지금은 비교적 가벼운 상태예요",body:"그래도 머리가 복잡한 일이 하나 있다면, 정리 한 장을 1번부터 차례로 써 보세요.",slot:null}};
+const ENDPOINT="__ENDPOINT__"; // 구글 Apps Script 웹 앱 주소
+let ans=Array(Q.length).fill(null),qi=0;
+const $=id=>document.getElementById(id);
+function go(id,i){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');if(id==='q'){qi=i??qi;showQ()}window.scrollTo(0,0)}
+function showQ(){$('qdots').innerHTML=Q.map((_,k)=>`<i class="${k===qi?'on':''}"></i>`).join('');$('qnum').textContent=`${qi+1} / ${Q.length}`;$('qtext').textContent=Q[qi].t;$('yes').className=ans[qi]===true?'sel':'';$('no').className=ans[qi]===false?'sel':''}
+function answer(v){ans[qi]=v;showQ();setTimeout(()=>{if(qi<Q.length-1){qi++;showQ()}else finish()},220)}
+function prevQ(){if(qi>0){qi--;showQ()}else go('intro')}
+function finish(){
+ const c={loop:0,worry:0,stop:0};Q.forEach((q,k)=>{if(ans[k])c[q.g]++});
+ const max=Math.max(c.loop,c.worry,c.stop);
+ const top=max===0?['none']:Object.keys(c).filter(k=>c[k]===max);
+ const T=TYPES[top[0]];curTop=top;
+ $('rtitle').textContent=top.length>1?top.map(k=>TYPES[k].name).join(' + '):T.name;
+ $('rsub').textContent=top.length>1?"두 곳이 비슷하게 막혀 있어요":T.sub;
+ $('rbody').textContent=top.length>1?top.map(k=>TYPES[k].body).join(' '):T.body;
+ $('bars').innerHTML=['loop','worry','stop'].map(k=>`<div class="bar"><span>${TYPES[k].name}</span><div class="t"><i style="width:${c[k]/2*100}%"></i></div><em>${c[k]}/2</em></div>`).join('');
+ document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('focus',top.some(k=>TYPES[k].slot===s.dataset.k)));
+ document.querySelectorAll('.badge').forEach(b=>b.style.display=top.includes(b.dataset.t)?'inline-block':'none');
+ $('sheetlead').textContent=top[0]==='none'?"1번부터 차례로, 떠오르는 대로 적어요.":"주황색 테두리 칸이 지금 막힌 곳이에요. 그 칸을 조금 더 오래 써 보세요.";
+ send({kind:"check",answers:ans.map(a=>a?1:0),type:top.join('+'),src:new URLSearchParams(location.search).get('from')||''});
+ go('result');
+}
+function mail(){const em=$('email').value.trim(),m=$('mailmsg');m.style.display='block';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='이메일 주소를 다시 확인해 주세요.';return}
+ if(!$('agree').checked){m.textContent='받으시려면 동의에 체크해 주세요.';return}
+ send({kind:'email',email:em,agree:true});$('email').disabled=true;$('agree').disabled=true;$('mailbtn').disabled=true;m.textContent='남겨 주셔서 고마워요. 해설과 소식은 이 주소로 보내 드릴게요.'}
+function restart(){ans=Array(Q.length).fill(null);go('q',0)}
+function send(d){if(!ENDPOINT||ENDPOINT.startsWith("__"))return;try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:JSON.stringify({...d,at:new Date().toISOString()})})}catch(e){}}
+// 쓴 내용은 이 기기에만 저장
+document.querySelectorAll('textarea').forEach(t=>{const k='vk_'+t.dataset.k;try{t.value=localStorage.getItem(k)||''}catch(e){}t.addEventListener('input',()=>{try{localStorage.setItem(k,t.value)}catch(e){}})});
+document.querySelectorAll('.badge').forEach(b=>b.style.display='none');
+
+let sortMark={};try{sortMark=JSON.parse(localStorage.getItem('vk_marks')||'{}')}catch(e){}
+let curTop=['none'];
+function lines(){return ($('sheet').querySelector('textarea[data-k=s2]').value||'').split('\n').map(x=>x.trim()).filter(Boolean)}
+function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function renderSort(){const L=lines(),box=$('sortlist');
+ if(!L.length){box.innerHTML='<p class="empty">2번에 적으면 여기에 한 줄씩 나타나요.</p>';renderRef();return}
+ box.innerHTML=L.map((t,i)=>`<div class="srow"><span>${esc(t)}</span><button class="o ${sortMark[t]==='o'?'on':''}" data-i="${i}" data-m="o" aria-label="실제로 일어난 일">○</button><button class="t ${sortMark[t]==='t'?'on':''}" data-i="${i}" data-m="t" aria-label="아직 안 일어난 걱정">△</button></div>`).join('');renderRef()}
+function renderRef(){$('factref').innerHTML=lines().filter(t=>sortMark[t]==='o').map(t=>`<li>${esc(t)}</li>`).join('')}
+$('sortlist').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const t=lines()[+b.dataset.i];sortMark[t]=sortMark[t]===b.dataset.m?'':b.dataset.m;try{localStorage.setItem('vk_marks',JSON.stringify(sortMark))}catch(e){}renderSort()});
+$('sheet').querySelector('textarea[data-k=s2]').addEventListener('input',renderSort);
+renderSort();
+function val(k){return ($('sheet').querySelector(`textarea[data-k=${k}]`).value||'').trim()}
+function card(){const L=lines(),f=L.filter(t=>sortMark[t]==='o'),w=L.filter(t=>sortMark[t]==='t'),dash='<li style="list-style:none;margin-left:-18px;color:var(--sage)">아직 비어 있어요</li>';
+ const d=new Date();$('mcdate').textContent=`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+ $('mctype').textContent=curTop[0]==='none'?'':'지금 막힌 곳: '+curTop.map(k=>TYPES[k].name).join(' + ');
+ $('mcq').textContent=val('s1')||'엉킨 일 하나';
+ $('mcfacts').innerHTML=f.length?f.map(t=>`<li>${esc(t)}</li>`).join(''):dash;
+ $('mcworry').innerHTML=w.length?w.map(t=>`<li>${esc(t)}</li>`).join(''):dash;
+ $('mcwant').textContent=val('s4')||'—';$('mcact').textContent=val('s5')||'—';go('cardscr')}
+const ACT={"card()":card,"go('q',0)":()=>go('q',0),"prevQ()":prevQ,"answer(true)":()=>answer(true),"answer(false)":()=>answer(false),"go('sheet')":()=>go('sheet'),"restart()":restart,"mail()":mail,"window.print()":()=>window.print()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act])ACT[b.dataset.act]()});
+</script>
+</body>
+</html>
