@@ -13,6 +13,11 @@ function doPost(e) {
       tab('이메일', ['날짜', '이메일', '동의']).appendRow([
         Utilities.formatDate(now, TZ, 'yyyy-MM-dd'), safe(em), '동의'
       ]);
+    } else if (d.kind === 'brand') {
+      tab('브랜드 한 장', ['날짜', '시', '도달 단계(1~5)', '완료', '들어온 곳']).appendRow([
+        Utilities.formatDate(now, TZ, 'yyyy-MM-dd'), Utilities.formatDate(now, TZ, 'HH'),
+        Math.max(0, Math.min(5, Number(d.step) || 0)), d.done ? 1 : 0, safe(String(d.src || '').slice(0, 40))
+      ]);
     } else {
       const a = (Array.isArray(d.answers) ? d.answers : []).slice(0, 6).map(x => (x ? 1 : 0));
       while (a.length < 6) a.push('');

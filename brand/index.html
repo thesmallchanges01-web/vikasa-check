@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나라는 브랜드, 한 장 요약 · Vikasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fbfaf7;--ink:#1b2117;--mut:#5d6656;--line:#e2e3dc;--card:#fff;--deep:#24361a;--onDeep:#f4f1e8;--acc:#de742a;--acc2:#b8571a;--soft:#f1efe8;--sage:#8c9a7e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;line-height:1.25;margin:0;letter-spacing:-.01em}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;padding:28px 24px 32px}
+.screen.on{display:flex}
+.dots{display:flex;gap:6px;justify-content:center;margin:4px 0 26px}
+.dots i{width:7px;height:7px;border-radius:9px;background:var(--line);transition:.2s}
+.dots i.on{width:26px;background:var(--acc)}
+.eyebrow{color:var(--acc2);font-size:14px;font-weight:700;letter-spacing:.04em;margin-bottom:10px}
+.lead{color:var(--mut);margin:12px 0 0}
+.grow{flex:1}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:18px;font:700 18px "Noto Sans KR",sans-serif;cursor:pointer;margin-top:12px}
+.btn.main{background:var(--acc);color:#fff;box-shadow:0 8px 22px rgba(222,116,42,.25)}
+.btn.sub{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.link{background:none;border:0;color:var(--mut);font:500 15px "Noto Sans KR";text-decoration:underline;cursor:pointer;margin-top:14px}
+/* hero */
+.hero{background:var(--deep);color:var(--onDeep);border-radius:0 0 28px 28px;margin:-28px -24px 28px;padding:56px 26px 40px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(246,178,126,.35),transparent 70%)}
+.hero h1{font-size:34px;margin:8px 0 14px}
+.hero .eyebrow{color:#f6b27e}
+.hero p{opacity:.88;margin:0}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border:0}
+.steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--acc2);display:grid;place-items:center;font-size:14px}
+.fine{font-size:13.5px;color:var(--mut);margin-top:16px}
+/* question */
+.qnum{font:600 15px "IBM Plex Sans KR";color:var(--sage)}
+.q{font-size:26px;margin:12px 0 30px;min-height:3.8em}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yn button{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:22px 10px;font:700 18px "Noto Sans KR";cursor:pointer;color:var(--ink)}
+.yn button.sel{border-color:var(--acc);background:#fdf0e6;color:var(--acc2)}
+.back{background:none;border:0;color:var(--mut);font:500 15px "Noto Sans KR";cursor:pointer;align-self:flex-start;padding:0;margin-bottom:8px}
+/* result */
+.rcard{background:var(--deep);color:var(--onDeep);border-radius:24px;padding:28px 24px;margin:6px 0 18px}
+.rcard .eyebrow{color:#f6b27e}
+.rcard h2{font-size:30px;margin:4px 0 12px}
+.rcard p{margin:0;opacity:.9}
+.bars{margin:6px 0 4px}
+.bar{display:flex;align-items:center;gap:10px;font-size:15px;margin:8px 0}
+.bar span{width:84px;color:var(--mut)}
+.bar .t{flex:1;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.bar em{font-style:normal;width:36px;text-align:right;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0}
+/* sheet */
+.slot{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;margin:14px 0}
+.slot.focus{border:2px solid var(--acc)}
+.slot h3{font-size:19px;display:flex;justify-content:space-between;gap:8px}
+.slot h3 small{font:500 13px "Noto Sans KR";color:var(--mut)}
+.slot .badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.slot p{color:var(--mut);font-size:15px;margin:6px 0 10px}
+textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:14px;padding:12px;font:16px/1.6 "Noto Sans KR";background:var(--bg);color:var(--ink);resize:vertical}
+details{font-size:14.5px;color:var(--mut);margin-top:8px}
+details summary{cursor:pointer;color:var(--acc2);font-weight:500}
+details div{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:6px}
+.mark{font-weight:700}
+.close{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.sign{text-align:center;color:var(--mut);font-size:13px;margin-top:26px;letter-spacing:.03em}
+input[type=email]{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px;font:16px "Noto Sans KR";background:var(--bg)}
+label.ok{display:flex;gap:8px;font-size:13.5px;color:var(--mut);margin-top:10px;align-items:flex-start}
+.preview{font-size:12.5px;color:var(--acc2);background:#fdf0e6;border-radius:10px;padding:6px 10px;margin-top:10px}
+
+.empty{color:var(--sage)!important;font-size:14.5px}
+.srow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.srow:last-child{border:0}
+.srow span{flex:1;font-size:15.5px}
+.srow button{flex:none;width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font:700 17px "Noto Sans KR";cursor:pointer;color:var(--mut)}
+.srow button.on.o{background:var(--acc);border-color:var(--acc);color:#fff}
+.srow button.on.t{background:var(--sage);border-color:var(--sage);color:#fff}
+.ref{list-style:none;padding:10px 12px;margin:0 0 10px;background:var(--soft);border-radius:12px;font-size:14.5px;color:var(--mut)}
+.ref:empty{display:none}
+.ref li:before{content:"○ ";color:var(--acc2);font-weight:700}
+.mycard{background:var(--bg);border-radius:28px;overflow:hidden;box-shadow:0 14px 40px rgba(36,54,26,.18);margin:0 0 18px;border:1px solid var(--line)}
+.mc-top{background:var(--deep);color:var(--onDeep);padding:30px 24px 26px;position:relative;overflow:hidden}
+.mc-top:after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(246,178,126,.4),transparent 70%)}
+.mc-eye{font-size:13px;color:#f6b27e;font-weight:700;letter-spacing:.04em}
+.mc-type{font:700 15px "IBM Plex Sans KR";margin:14px 0 6px;opacity:.85}
+.mc-q{font:700 24px/1.35 "IBM Plex Sans KR"}
+.mc-body{padding:8px 22px 6px}
+.mc-row{padding:16px 0;border-bottom:1px solid var(--line)}
+.mc-row:last-child{border:0}
+.mc-k{font-size:13px;font-weight:700;color:var(--acc2);margin-bottom:6px;letter-spacing:.02em}
+.mc-row ul{margin:0;padding-left:18px}.mc-row li{margin:3px 0}
+.mc-row p{margin:0;font-size:17px}
+.mc-row.dim .mc-k{color:var(--sage)}.mc-row.dim li{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(140,154,126,.6)}
+.mc-row.star p{font:700 19px/1.45 "IBM Plex Sans KR"}
+.mc-row.go{background:#fdf0e6;margin:0 -22px;padding:16px 22px}
+.mc-row.go p{font-weight:700;color:var(--acc2)}
+.mc-foot{text-align:center;font-size:12.5px;color:var(--mut);padding:14px;letter-spacing:.03em}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .screen{display:none!important}
+  #sheet{display:flex!important;padding:0}
+  .noprint,details{display:none!important}
+  .slot{break-inside:avoid;border:1px solid #bbb}
+  textarea{border:0;border-bottom:1px solid #bbb;border-radius:0;min-height:70px;background:#fff}
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:12px 18px;font:500 17px "Noto Sans KR";cursor:pointer;color:var(--ink)}
+.chips button.sel{border-color:var(--acc);background:#fdf0e6;color:var(--acc2);font-weight:700}
+.own{display:flex;gap:8px}.own input{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px;font:16px "Noto Sans KR";background:var(--bg)}
+.own button{border:0;border-radius:14px;background:var(--acc);color:#fff;font:700 15px "Noto Sans KR";padding:0 16px;cursor:pointer}
+.ex{font-size:14px;color:var(--mut);background:var(--soft);border-radius:10px;padding:7px 11px;margin-top:6px}
+.ex b{color:var(--acc2);font-weight:700}
+.frame{font:600 19px/1.9 "IBM Plex Sans KR";margin:10px 0}
+.frame input{border:0;border-bottom:2px solid var(--acc);background:transparent;font:600 18px "IBM Plex Sans KR";width:9em;padding:2px 4px;color:var(--acc2)}
+.sumrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.sumrow span{background:var(--soft);border-radius:99px;padding:4px 12px;font-size:14.5px}
+.mc-chips{display:flex;flex-wrap:wrap;gap:6px}.mc-chips span{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:14px;background:#fff}
+.mc-chips span i{font-style:normal;color:var(--sage);font-size:12px;margin-right:4px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section class="screen on" id="intro">
+  <div class="hero">
+    <div class="eyebrow">Vikasa · 혼자 15분</div>
+    <h1>나라는 브랜드,<br>한 장 요약</h1>
+    <p>브랜드를 만들 때 쓰는 질문으로 나를 정리해요. 끝나면 나를 소개하는 한 문장이 남아요.</p>
+  </div>
+  <ul class="steps">
+    <li><b>1</b><div><span class="mark">비유 한 바퀴</span>: 나를 계절·동물·브랜드에 빗대 보기</div></li>
+    <li><b>2</b><div><span class="mark">나를 이루는 재료</span> 5개: 처음 떠오른 답 적기</div></li>
+    <li><b>3</b><div><span class="mark">중요한 단어</span> 3개 고르기</div></li>
+    <li><b>4</b><div><span class="mark">나를 소개하는 한 문장</span> 만들기</div></li>
+    <li><b>5</b><div>이번 주 <span class="mark">가장 작은 행동</span> 하나</div></li>
+  </ul>
+  <div class="grow"></div>
+  <button class="btn main" data-act="start">시작하기</button>
+  <p class="fine">잘 쓰려고 하지 않아도 돼요. 처음 떠오른 답이 제일 나다워요. 쓴 내용은 이 기기에만 남고, 몇 단계까지 했는지만 이름 없이 모아요.</p>
+</section>
+
+<section class="screen" id="s1">
+  <div class="dots" id="d1"></div>
+  <div class="eyebrow">1. 비유 한 바퀴</div>
+  <div class="qnum" id="mnum"></div>
+  <h2 class="q" id="mq" style="min-height:auto;margin-bottom:16px"></h2>
+  <div class="chips" id="mchips"></div>
+  <div class="own"><input id="mown" placeholder="직접 쓰기"><button data-act="mown">다음</button></div>
+  <div class="grow"></div>
+  <button class="back" data-act="mback">‹ 이전</button>
+  <p class="fine">생각하지 말고, 3초 안에 처음 떠오른 걸로. 이유는 나중에 봐요.</p>
+</section>
+
+<section class="screen" id="s2">
+  <div class="eyebrow">2. 나를 이루는 재료</div>
+  <h1 style="font-size:26px">처음 떠오른 답을<br>바로 적어요</h1>
+  <p class="lead">한 줄이면 충분해요. 비워 둬도 괜찮아요.</p>
+  <div id="wlist"></div>
+  <button class="btn main" data-act="to3">다음</button>
+  <button class="link" data-act="back1">‹ 이전</button>
+</section>
+
+<section class="screen" id="s3">
+  <div class="eyebrow">3. 중요한 단어</div>
+  <h1 style="font-size:26px">바로 끌리는 단어<br>세 개를 골라요</h1>
+  <p class="lead">고민하지 말고 3초 안에요.</p>
+  <div class="chips" id="vchips" style="margin-top:18px"></div>
+  <div class="own"><input id="vown" placeholder="다른 단어 직접 쓰기"><button data-act="vown">추가</button></div>
+  <p class="fine" id="vcount">0 / 3</p>
+  <div class="box" id="look" style="display:none">
+    <h3 style="font-size:18px">잠깐 돌아보기</h3>
+    <p class="fine" style="margin-top:4px">지금까지 고른 답이에요. 자꾸 비슷한 느낌이 나오나요? "나 왜 이렇게 답했지?"</p>
+    <div class="sumrow" id="looksum"></div>
+    <textarea data-k="why" placeholder="떠오른 생각 한 줄 (선택)" style="min-height:64px;margin-top:8px"></textarea>
+  </div>
+  <button class="btn main" data-act="to4" id="to4" disabled>다음</button>
+  <button class="link" data-act="back2">‹ 이전</button>
+</section>
+
+<section class="screen" id="s4">
+  <div class="eyebrow">4. 나를 소개하는 한 문장</div>
+  <h1 style="font-size:26px">빈칸을 채우면<br>한 문장이 돼요</h1>
+  <div class="slot">
+    <div class="frame">나는 <input id="fa" placeholder="중요한 것"> 을(를) 지키며,<br><input id="fb" placeholder="내 재료"> (으)로<br><input id="fc" placeholder="하는 일 (예: 돕는)" style="width:11em"> 사람이에요.</div>
+    <div class="ex"><b>진행자 예시</b> 나는 흩어진 생각을 질문으로 엮어, 다음 한 걸음이 보이게 돕는 사람이에요.</div>
+    <details open><summary>막히면</summary><div>· 사람들이 나를 어떤 사람으로 기억했으면 좋겠나요?<br>· 2번에 적은 "절대 하기 싫은 것"의 반대는 뭘까요?<br>· 3번에서 고른 단어 중 하나를 첫 칸에 넣어 보세요.</div></details>
+  </div>
+  <div class="slot">
+    <h3>내 말로 다듬기</h3>
+    <p>틀을 벗어나도 괜찮아요. 내 입에 붙게 고쳐 써요.</p>
+    <textarea data-k="line" id="line"></textarea>
+  </div>
+  <button class="btn main" data-act="to5">다음</button>
+  <button class="link" data-act="back3">‹ 이전</button>
+</section>
+
+<section class="screen" id="s5">
+  <div class="eyebrow">5. 가장 작은 행동 하나</div>
+  <h1 style="font-size:26px">그 문장대로,<br>이번 주 30분 안에 할 일</h1>
+  <div class="slot">
+    <textarea data-k="act" placeholder="무엇을"></textarea>
+    <input data-k="when" placeholder="언제 (예: 일요일 오후)" style="width:100%;margin-top:8px;border:1px solid var(--line);border-radius:14px;padding:12px;font:16px 'Noto Sans KR';background:var(--bg)">
+    <div class="ex"><b>진행자 예시</b> 독서 모임을 하나 연다. 일요일 오후로.</div>
+  </div>
+  <button class="btn main" data-act="card">나라는 브랜드 한 장 보기</button>
+  <button class="link" data-act="back4">‹ 이전</button>
+</section>
+
+<section class="screen" id="cardscr">
+  <div class="mycard">
+    <div class="mc-top">
+      <div class="mc-eye">나라는 브랜드 · <span id="mcdate"></span></div>
+      <div class="mc-q" id="mcline" style="margin-top:14px"></div>
+    </div>
+    <div class="mc-body">
+      <div class="mc-row"><div class="mc-k">나를 빗대면</div><div class="mc-chips" id="mcmeta"></div></div>
+      <div class="mc-row"><div class="mc-k">내가 중요하게 여기는 것</div><p id="mcval"></p></div>
+      <div class="mc-row"><div class="mc-k">나를 이루는 재료</div><ul id="mcw"></ul></div>
+      <div class="mc-row go"><div class="mc-k">→ 이번 주 가장 작은 행동</div><p id="mcact"></p></div>
+    </div>
+    <div class="mc-foot">· Every life, unfolding · <b>Vikasa</b></div>
+  </div>
+  <p class="fine" style="text-align:center">화면을 캡처해서 보관해 두세요. 한 문장은 쓸수록 더 내 말이 돼요.</p>
+  <div class="box" style="margin-top:18px">
+    <h3 style="font-size:18px">이 문장을 이어서 다듬는 모임 소식 받기 <small style="font:500 13px 'Noto Sans KR';color:var(--mut)">(선택)</small></h3>
+    <p class="fine" style="margin-top:6px">원하는 분만 남겨 주세요. 남기지 않아도 카드는 그대로 볼 수 있어요.</p>
+    <input type="email" id="email" placeholder="이메일 주소" autocomplete="email">
+    <label class="ok"><input type="checkbox" id="agree"><span>(선택) 개인정보 수집·이용과 소식 수신에 동의해요. 수집 항목: 이메일 / 목적: Vikasa 모임·프로그램 소식(광고성 정보 포함) 발송 / 보관: 동의를 거두면 바로 삭제, 최대 1년. 동의하지 않아도 모든 단계를 쓸 수 있어요. <a href="../privacy.html" target="_blank" style="color:var(--acc2)">개인정보 처리방침</a></span></label>
+    <button class="btn main" data-act="mail" id="mailbtn">받기</button>
+    <p class="fine" id="mailmsg" style="display:none"></p>
+  </div>
+  <button class="btn sub" data-act="back5">고치러 돌아가기</button>
+  <p class="sign">· Every life, unfolding · <a href="../privacy.html" style="color:var(--mut)">개인정보 처리방침</a></p>
+</section>
+</div>
+
+<script>
+const ENDPOINT="https://script.google.com/macros/s/AKfycbwQdB0nKOp4KzPgl1udwgk0N_Ii1ZBHjxUAdsYDQBFjIUoMmS7Q4Ux-8l61QCU759Cg/exec";
+const SEND_BRAND=false; // 시트 코드 업데이트(배포) 뒤 true
+const META=[["계절",["봄","여름","가을","겨울"]],["나무",["소나무","대나무","자작나무","벚나무","올리브나무","야자수"]],["꽃",["해바라기","장미","들꽃","튤립","연꽃","라벤더"]],["동물",["고양이","강아지","독수리","거북이","돌고래","여우"]],["나라",["한국","일본","프랑스","독일","이탈리아","핀란드"]],["음식",["김치찌개","커피","샐러드","떡볶이","빵","초콜릿"]],["브랜드",["애플","이케아","무인양품","나이키","파타고니아","스타벅스"]]];
+const W=[["w1","어떤 순간에 '나답다'는 느낌이 드나요?","흩어진 이야기를 정리해서 한 장으로 보여 줄 때"],["w2","절대 하기 싫은 것은 무엇인가요?","정해진 방식대로만 하라고 할 때"],["w3","무엇을 할 때 시간이 빨리 가나요?","자료를 엮어서 하나의 그림으로 만들 때"],["w4","사람들이 나에게 자주 하는 칭찬은?","꾸준하다, 정리를 잘한다"],["w5","아무도 안 시켰는데 계속하는 일은?","매일 아침 3km 달리기"]];
+const VALS=["자유","안정","성장","성취","재미","관계","가족","사랑"];
+const $=id=>document.getElementById(id);
+let S={meta:{},vals:[],why:"",line:"",act:"",when:"",fa:"",fb:"",fc:""};W.forEach(w=>S[w[0]]="");
+try{Object.assign(S,JSON.parse(localStorage.getItem('vb_state')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('vb_state',JSON.stringify(S))}catch(e){}};
+let mi=0,maxStep=0,sent=false;
+function reach(n){if(n>maxStep)maxStep=n}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
+function showM(){const [k,opts]=META[mi];$('d1').innerHTML=META.map((_,j)=>`<i class="${j===mi?'on':''}"></i>`).join('');$('mnum').textContent=`${mi+1} / ${META.length}`;$('mq').textContent=`내가 ${k}${k==='브랜드'?'라면':(/[가-힣]/.test(k)&&((k.charCodeAt(k.length-1)-0xAC00)%28)?'이라면':'라면')}?`;
+ $('mchips').innerHTML=opts.map(o=>`<button class="${S.meta[k]===o?'sel':''}" data-m="${o}">${o}</button>`).join('');$('mown').value=opts.includes(S.meta[k])?'':(S.meta[k]||'')}
+function pickM(v){if(!v)return;S.meta[META[mi][0]]=v;save();if(mi<META.length-1){mi++;showM()}else{reach(2);renderW();go('s2')}}
+$('mchips').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;b.classList.add('sel');setTimeout(()=>pickM(b.dataset.m),180)});
+function renderW(){$('wlist').innerHTML=W.map(([k,q,ex])=>`<div class="slot"><h3>${q}</h3><textarea data-k="${k}" style="min-height:60px"></textarea><div class="ex"><b>진행자 예시</b> ${ex}</div></div>`).join('');bindTA()}
+function renderV(){const all=[...VALS,...S.vals.filter(v=>!VALS.includes(v))];$('vchips').innerHTML=all.map(v=>`<button class="${S.vals.includes(v)?'sel':''}" data-v="${v}">${v}</button>`).join('');$('vcount').textContent=`${S.vals.length} / 3`;$('to4').disabled=S.vals.length<1;
+ const show=S.vals.length===3;$('look').style.display=show?'block':'none';if(show){$('looksum').innerHTML=[...Object.values(S.meta),...S.vals].map(t=>`<span>${esc(t)}</span>`).join('')}}
+function togV(v){const i=S.vals.indexOf(v);if(i>=0)S.vals.splice(i,1);else if(S.vals.length<3)S.vals.push(v);save();renderV()}
+$('vchips').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)togV(b.dataset.v)});
+function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function jong(w){const c=(w||'').trim().slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28:0}
+function compose(){const a=S.fa.trim(),b=S.fb.trim(),c=S.fc.trim();if(!a&&!b&&!c)return'';const j=jong(b);return `나는 ${a}${a?(jong(a)?'을':'를'):'___을'} 지키며, ${b||'___'}${b?((j===0||j===8)?'로':'으로'):'로'} ${c?(/는$/.test(c)||jong(c)===4?c+' ':c+'하는 '):'___하는 '}사람이에요.`}
+['fa','fb','fc'].forEach(k=>{const el=$(k);el.value=S[k]||'';el.addEventListener('input',()=>{const before=compose();S[k]=el.value;const after=compose();const L=$('line');if(!L.value||L.value===before){L.value=after;S.line=after}save()})});
+function bindTA(){document.querySelectorAll('textarea[data-k],input[data-k]').forEach(t=>{const k=t.dataset.k;t.value=S[k]||'';t.oninput=()=>{S[k]=t.value;save()}})}
+function to4(){reach(4);if(!S.fa&&S.vals[0]){S.fa=S.vals[0];$('fa').value=S.fa}if(!$('line').value)$('line').value=compose();save();go('s4')}
+function card(){reach(5);const d=new Date();$('mcdate').textContent=`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+ $('mcline').textContent=(S.line||compose()||'나를 소개하는 한 문장').trim();
+ $('mcmeta').innerHTML=META.filter(([k])=>S.meta[k]).map(([k])=>`<span><i>${k}</i>${esc(S.meta[k])}</span>`).join('')||'<span>—</span>';
+ $('mcval').textContent=S.vals.join(' · ')||'—';
+ const ws=W.map(w=>S[w[0]].trim()).filter(Boolean);$('mcw').innerHTML=ws.length?ws.map(t=>`<li>${esc(t)}</li>`).join(''):'<li style="list-style:none;margin-left:-18px;color:var(--sage)">아직 비어 있어요</li>';
+ $('mcact').textContent=[S.act.trim(),S.when.trim()].filter(Boolean).join(' · ')||'—';
+ beacon(true);go('cardscr')}
+function post(d){if(!ENDPOINT)return;try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(d)})}catch(e){}}
+function beacon(done){if(!SEND_BRAND||sent||maxStep===0)return;sent=true;post({kind:'brand',step:maxStep,done:done?1:0,src:new URLSearchParams(location.search).get('from')||''})}
+addEventListener('pagehide',()=>beacon(false));
+function mail(){const em=$('email').value.trim(),m=$('mailmsg');m.style.display='block';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='이메일 주소를 다시 확인해 주세요.';return}
+ if(!$('agree').checked){m.textContent='받으시려면 동의에 체크해 주세요.';return}
+ post({kind:'email',email:em,agree:true});$('email').disabled=true;$('agree').disabled=true;$('mailbtn').disabled=true;m.textContent='남겨 주셔서 고마워요. 소식은 이 주소로 보내 드릴게요.'}
+const ACT={start:()=>{reach(1);mi=0;showM();go('s1')},mown:()=>pickM($('mown').value.trim()),mback:()=>{if(mi>0){mi--;showM()}else go('intro')},
+ to3:()=>{reach(3);renderV();go('s3')},back1:()=>{mi=META.length-1;showM();go('s1')},vown:()=>{const v=$('vown').value.trim();if(v&&!S.vals.includes(v)&&S.vals.length<3){S.vals.push(v);save();renderV()}$('vown').value=''},
+ to4,back2:()=>{renderW();go('s2')},to5:()=>{bindTA();go('s5')},back3:()=>{renderV();go('s3')},card,back4:()=>go('s4'),back5:()=>go('s4'),mail};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act])ACT[b.dataset.act]()});
+bindTA();
+</script>
+</body>
+</html>
